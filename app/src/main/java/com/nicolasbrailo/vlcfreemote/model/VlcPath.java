@@ -33,8 +33,9 @@ public class VlcPath {
         }
     }
 
-    // Stackoverflow says this should work everywhere (ie Win and Linux)
-    private static final String VLC_DEFAULT_START_PATH = "/";
+    // VLC resolves "~" to the home dir of the user running VLC, on any OS (it's also the start
+    // path of VLC's own web UI). "/" doesn't work on Windows: VLC appends a '/', and "//" fails
+    private static final String VLC_DEFAULT_START_PATH = "~";
 
     private final RemoteVlc.ConnectionProvider vlcProvider;
     private final Context dbContext;
