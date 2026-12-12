@@ -1,0 +1,3 @@
+* Fix directory browsing on Windows VLC servers: the file browser now starts in the server's home directory
+* Update to a modern Android build toolchain (targets Android 16, requires Android 6+)
+* Fix home screen widget on Android 12+
