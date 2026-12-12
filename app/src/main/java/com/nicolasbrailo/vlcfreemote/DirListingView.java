@@ -104,33 +104,28 @@ public class DirListingView extends VlcFragment
     public void onClick(View v) {
         Cmd_DirList.DirListEntry item = (Cmd_DirList.DirListEntry) v.getTag();
 
-        switch (v.getId()) {
-            case R.id.wDirListElement_Action:
-                if (item == null) throw new RuntimeException(DirListingView.class.getName() + " received a menu item with no tag");
+        final int id = v.getId();
+        if (id == R.id.wDirListElement_Action) {
+            if (item == null) throw new RuntimeException(DirListingView.class.getName() + " received a menu item with no tag");
+            onAddToPlaylistRequested(item);
+
+        } else if (id == R.id.wDirListElement_Name) {
+            if (item == null) throw new RuntimeException(DirListingView.class.getName() + " received a menu item with no tag");
+            if (item.isDirectory) {
+                vlcPath.cd(item.path, item.human_friendly_path);
+                triggerCurrentPathListUpdate();
+            } else {
                 onAddToPlaylistRequested(item);
-                break;
+            }
 
-            case R.id.wDirListElement_Name:
-                if (item == null) throw new RuntimeException(DirListingView.class.getName() + " received a menu item with no tag");
-                if (item.isDirectory) {
-                    vlcPath.cd(item.path, item.human_friendly_path);
-                    triggerCurrentPathListUpdate();
-                } else {
-                    onAddToPlaylistRequested(item);
-                }
+        } else if (id == R.id.wDirListElement_AlreadySeen) {
+            toggleItemSeen(item);
 
-                break;
+        } else if (id == R.id.wDirListing_PopupMenu) {
+            showPopupMenu();
 
-            case R.id.wDirListElement_AlreadySeen:
-                toggleItemSeen(item);
-                break;
-
-            case R.id.wDirListing_PopupMenu:
-                showPopupMenu();
-                break;
-
-            default:
-                throw new RuntimeException(DirListingView.class.getName() + " received a click event it can't handle.");
+        } else {
+            throw new RuntimeException(DirListingView.class.getName() + " received a click event it can't handle.");
         }
     }
 
@@ -167,25 +162,17 @@ public class DirListingView extends VlcFragment
 
     @Override
     public boolean onMenuItemClick(MenuItem menuItem) {
-        switch (menuItem.getItemId()) {
-            case R.id.wDirListing_Bookmark:
-                saveCurrentPathAsBookmark();
-                break;
-
-            case R.id.wDirListing_JumpToBookmark:
-                jumpToBookmark();
-                break;
-
-            case R.id.wDirListing_ManageBookmark:
-                deleteBookmark();
-                break;
-
-            case R.id.wDirListing_PlayRandom:
-                playRandomSubDir();
-                break;
-
-            default:
-                throw new RuntimeException(DirListingView.class.getName() + " received a menu event it can't handle.");
+        final int id = menuItem.getItemId();
+        if (id == R.id.wDirListing_Bookmark) {
+            saveCurrentPathAsBookmark();
+        } else if (id == R.id.wDirListing_JumpToBookmark) {
+            jumpToBookmark();
+        } else if (id == R.id.wDirListing_ManageBookmark) {
+            deleteBookmark();
+        } else if (id == R.id.wDirListing_PlayRandom) {
+            playRandomSubDir();
+        } else {
+            throw new RuntimeException(DirListingView.class.getName() + " received a menu event it can't handle.");
         }
 
         return true;

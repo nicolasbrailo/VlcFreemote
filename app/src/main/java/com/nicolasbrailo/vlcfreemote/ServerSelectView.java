@@ -92,30 +92,20 @@ public class ServerSelectView extends Fragment implements View.OnClickListener {
 
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.wServerSelect_ToggleServerScanning:
-                toggleServerScanning();
-                break;
-
-            case R.id.wServerSelect_CustomServerSet:
-                onCustomServerSelected();
-                break;
-
-            case R.id.wServerSelect_ServerForget:
-                onForgetServerClicked((Server) v.getTag());
-                break;
-
-            case R.id.wServerSelect_ServerRename:
-                onServerRename((Server) v.getTag());
-                break;
-
-            case R.id.wServerSelect_ScannedServerAddress:
-            case R.id.wServerSelect_ScannedServerSelect:
-                onServerSelected((Server) v.getTag());
-                break;
-
-            default:
-                throw new RuntimeException(getClass().getName() + " received an event it doesn't know how to handle.");
+        final int id = v.getId();
+        if (id == R.id.wServerSelect_ToggleServerScanning) {
+            toggleServerScanning();
+        } else if (id == R.id.wServerSelect_CustomServerSet) {
+            onCustomServerSelected();
+        } else if (id == R.id.wServerSelect_ServerForget) {
+            onForgetServerClicked((Server) v.getTag());
+        } else if (id == R.id.wServerSelect_ServerRename) {
+            onServerRename((Server) v.getTag());
+        } else if (id == R.id.wServerSelect_ScannedServerAddress ||
+                   id == R.id.wServerSelect_ScannedServerSelect) {
+            onServerSelected((Server) v.getTag());
+        } else {
+            throw new RuntimeException(getClass().getName() + " received an event it doesn't know how to handle.");
         }
     }
 

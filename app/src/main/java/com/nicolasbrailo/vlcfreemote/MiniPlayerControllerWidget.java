@@ -33,15 +33,15 @@ public class MiniPlayerControllerWidget extends AppWidgetProvider {
 
     private static void updateAppWidget(Context context, AppWidgetManager appWidgetManager, int appWidgetId) {
         Intent openApp = new Intent(context, MainActivity.class);
-        PendingIntent pendingOpenApp = PendingIntent.getActivity(context, 0, openApp, 0);
+        PendingIntent pendingOpenApp = PendingIntent.getActivity(context, 0, openApp, PendingIntent.FLAG_IMMUTABLE);
 
         Intent togglePlay = new Intent(context, MiniPlayerControllerWidget.class);
         togglePlay.setAction(ACTION_TOGGLE_PLAY);
-        PendingIntent pendingTogglePlay = PendingIntent.getBroadcast(context, 0, togglePlay, 0);
+        PendingIntent pendingTogglePlay = PendingIntent.getBroadcast(context, 0, togglePlay, PendingIntent.FLAG_IMMUTABLE);
 
         Intent playNext = new Intent(context, MiniPlayerControllerWidget.class);
         playNext.setAction(ACTION_PLAY_NEXT);
-        PendingIntent pendingPlayNext = PendingIntent.getBroadcast(context, 0, playNext, 0);
+        PendingIntent pendingPlayNext = PendingIntent.getBroadcast(context, 0, playNext, PendingIntent.FLAG_IMMUTABLE);
 
         RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.mini_player_controller_widget);
         views.setOnClickPendingIntent(R.id.wMiniPlayerController_Open, pendingOpenApp);
@@ -77,7 +77,7 @@ public class MiniPlayerControllerWidget extends AppWidgetProvider {
 
         void reviveApp() {
             Intent openApp = new Intent(ctx, MainActivity.class);
-            PendingIntent pendingOpenApp = PendingIntent.getActivity(ctx, 0, openApp, 0);
+            PendingIntent pendingOpenApp = PendingIntent.getActivity(ctx, 0, openApp, PendingIntent.FLAG_IMMUTABLE);
 
             try {
                 pendingOpenApp.send();

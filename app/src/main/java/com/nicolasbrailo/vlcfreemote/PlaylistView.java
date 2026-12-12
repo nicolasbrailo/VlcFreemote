@@ -75,43 +75,38 @@ public class PlaylistView extends VlcFragment implements View.OnClickListener, P
     /************************************************************/
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.wPlaylist_PopupMenu:
-                showPopupMenu();
-                return;
+        final int id = v.getId();
+        if (id == R.id.wPlaylist_PopupMenu) {
+            showPopupMenu();
+            return;
         }
 
         Cmd_GetPlaylist.PlaylistEntry item = (Cmd_GetPlaylist.PlaylistEntry) v.getTag();
         if (item == null)
             throw new RuntimeException(Cmd_GetPlaylist.class.getName() + " received a click event for a view with no playlist item.");
 
-        switch (v.getId()) {
-            case R.id.wPlaylistElement_CurrentStatus:
-            case R.id.wPlaylistElement_Duration:
-            case R.id.wPlaylistElement_Name:
-                requestPlay(item.id);
-                break;
-            case R.id.wPlaylistElement_Remove:
-                removeFromPlaylist(item.id);
-                triggerPlaylistUpdate();
-                break;
-            default:
-                throw new RuntimeException(Cmd_GetPlaylist.class.getName() + " received a click event for a view which doesn't exist.");
+        if (id == R.id.wPlaylistElement_CurrentStatus ||
+            id == R.id.wPlaylistElement_Duration ||
+            id == R.id.wPlaylistElement_Name) {
+            requestPlay(item.id);
+        } else if (id == R.id.wPlaylistElement_Remove) {
+            removeFromPlaylist(item.id);
+            triggerPlaylistUpdate();
+        } else {
+            throw new RuntimeException(Cmd_GetPlaylist.class.getName() + " received a click event for a view which doesn't exist.");
         }
 
     }
 
     @Override
     public boolean onMenuItemClick(MenuItem menuItem) {
-        switch (menuItem.getItemId()) {
-            case R.id.wPlaylist_Clear:
-                clearPlaylist();
-                break;
-            case R.id.wPlaylist_Refresh:
-                triggerPlaylistUpdate();
-                break;
-            default:
-                throw new RuntimeException(DirListingView.class.getName() + " received a menu event it can't handle.");
+        final int id = menuItem.getItemId();
+        if (id == R.id.wPlaylist_Clear) {
+            clearPlaylist();
+        } else if (id == R.id.wPlaylist_Refresh) {
+            triggerPlaylistUpdate();
+        } else {
+            throw new RuntimeException(DirListingView.class.getName() + " received a menu event it can't handle.");
         }
 
         return true;

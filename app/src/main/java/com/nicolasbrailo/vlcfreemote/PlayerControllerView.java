@@ -85,21 +85,19 @@ public class PlayerControllerView extends VlcFragment
     /************************************************************/
     @Override
     public void onClick(View v) {
-        switch (v.getId()) {
-            case R.id.wPlayer_ToggleMoreOptions: onToggleMoreOptionsClicked(); break;
-            case R.id.wPlayer_PlayPosition_JumpBack: onPlayPosition_JumpBackClicked(); break;
-            case R.id.wPlayer_PlayPosition_JumpForward: onPlayPosition_JumpForwardClicked(); break;
-            case R.id.wPlayer_BtnPrev: onBtnPrevClicked(); break;
-            case R.id.wPlayer_BtnNext: onBtnNextClicked(); break;
-            case R.id.wPlayer_BtnPlayPause: onBtnPlayPauseClicked(); break;
-            case R.id.wPlayer_AppInfoScreen: showAppInfo(); break;
-            case R.id.wPlayer_SetTheme: toggleTheme(); break;
-            case R.id.wPlayer_ToggleFullscreen: onToggleFullscreen(); break;
-            case R.id.wPlayer_CycleAudioTrack: onCycleAudioTrack(); break;
-            case R.id.wPlayer_CycleSubtitleTrack: onCycleSubtitleTrack(); break;
-            default:
-                throw new RuntimeException(getClass().getName() + " received an event it doesn't know how to handle.");
-        }
+        final int id = v.getId();
+        if (id == R.id.wPlayer_ToggleMoreOptions) onToggleMoreOptionsClicked();
+        else if (id == R.id.wPlayer_PlayPosition_JumpBack) onPlayPosition_JumpBackClicked();
+        else if (id == R.id.wPlayer_PlayPosition_JumpForward) onPlayPosition_JumpForwardClicked();
+        else if (id == R.id.wPlayer_BtnPrev) onBtnPrevClicked();
+        else if (id == R.id.wPlayer_BtnNext) onBtnNextClicked();
+        else if (id == R.id.wPlayer_BtnPlayPause) onBtnPlayPauseClicked();
+        else if (id == R.id.wPlayer_AppInfoScreen) showAppInfo();
+        else if (id == R.id.wPlayer_SetTheme) toggleTheme();
+        else if (id == R.id.wPlayer_ToggleFullscreen) onToggleFullscreen();
+        else if (id == R.id.wPlayer_CycleAudioTrack) onCycleAudioTrack();
+        else if (id == R.id.wPlayer_CycleSubtitleTrack) onCycleSubtitleTrack();
+        else throw new RuntimeException(getClass().getName() + " received an event it doesn't know how to handle.");
     }
 
     @Override public void onStartTrackingTouch(SeekBar seekBar) {}
@@ -107,10 +105,9 @@ public class PlayerControllerView extends VlcFragment
     @Override
     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
         if (!fromUser) return;
-        switch (seekBar.getId()) {
-            case R.id.wPlayer_PlayPosition: onPlayPositionClicked(progress); break;
-            case R.id.wPlayer_Volume: onVolumeClicked(progress); break;
-        }
+        final int id = seekBar.getId();
+        if (id == R.id.wPlayer_PlayPosition) onPlayPositionClicked(progress);
+        else if (id == R.id.wPlayer_Volume) onVolumeClicked(progress);
     }
 
     private void onToggleMoreOptionsClicked() {
