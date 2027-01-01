@@ -101,7 +101,8 @@ public class ServerSelectView extends Fragment implements View.OnClickListener {
             onForgetServerClicked((Server) v.getTag());
         } else if (id == R.id.wServerSelect_ServerRename) {
             onServerRename((Server) v.getTag());
-        } else if (id == R.id.wServerSelect_ScannedServerAddress ||
+        } else if (id == R.id.wServerSelect_ServerTypeIcon ||
+                   id == R.id.wServerSelect_ScannedServerAddress ||
                    id == R.id.wServerSelect_ScannedServerSelect) {
             onServerSelected((Server) v.getTag());
         } else {
@@ -351,6 +352,7 @@ public class ServerSelectView extends Fragment implements View.OnClickListener {
             holder.value = this.getItem(position);
 
             holder.wServerSelect_ServerTypeIcon = row.findViewById(R.id.wServerSelect_ServerTypeIcon);
+            holder.wServerSelect_ServerTypeIcon.setTag(holder.value);
             holder.wServerSelect_ServerTypeIcon.setOnClickListener(onClickCallback);
             if (holder.value.vlcPort != null) {
                 holder.wServerSelect_ServerTypeIcon.setImageResource(R.mipmap.ic_vlc_icon);
